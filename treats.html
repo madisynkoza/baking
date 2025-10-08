@@ -10,6 +10,27 @@
         .price{
             float: right;
         }
+        .post {
+      width: 400px;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    .hide {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+    }
+
+    .hide.expanded {
+      max-height: 1500px; /* pick something bigger than what you expect */
+      opacity: 1;
+    }
+
+    .ellipsis {
+      display: inline;
+    }
     </style>
 </head>
 <body>
@@ -35,146 +56,196 @@
     </header>
     <main>
         <h1>Menu</h1>
-       <div id="menu-grid">
-        <div id="cookies" class="info type">
-            <h2>Cookies</h2>
-            <em>Type</em>
-            <h3>Triple Chip*</h3>
-            <h4>Brown butter potato chip cookies with big and mini chips (Full batch: 18)</h4>
+              
+                                   <div id="current">
+                                        <div id="cookies" class="info type">
+                                            <h2>Available Now</h2>
+                                            <em>Type</em>
+                                            <h3>Triple Chip Cookies*</h3>
+                                            <h4>Brown butter potato chip cookies with big and mini chips (Full batch: 18)</h4>
 
-            <h3>Mini Egg*</h3>
-            <h4>Loaded with Cadbury mini eggs and mini chips (Full batch: 20)</h4>
+                                            <h3>Mini Egg Cookies*</h3>
+                                            <h4>Loaded with Cadbury mini eggs and mini chips (Full batch: 20)</h4>
 
-            <h3>Monsters*</h3>
-            <h4>Peanut butter, m&ms, chocolate chips, and pb chips (Full batch: 16)</h4>
+                                            <h3>Mini Cookies</h3>
+                                            <h4>Bite sized chocolate chip cookies</h4>
 
-            <h3>Cinnamon Roll*</h3>
-            <h4>Brown sugar, cinnamon pinwheel cookies drizzled in cream cheese icing(Full batch: 16)</h4>
+                                            <h3>Crack</h3>
+                                            <h4>Caramel, chocolate coated cracker candy</h4>
 
-            <h3>Espresso chip*</h3>
-            <h4>Coffee flavored cookies with dark chocolate chips(Full batch: 16)</h4>
+                                            <h3>Brownies</h3>
+                                            <h4>Plain, Chocolate Chip, or M&M</h4>
+                                            
+                                            <hr>
+                                            <div id="price">
+                                                
+                                            <em>Pricing</em>
+                                            <h6>Items marked * are priced the same</h6>
+                                            <li><span class="item">Single*</span><span class="price">...$2</span><br></li>
+                                            <br>
+                                            <li><span class="item">Five*</span><span class="price">...$5</span><br></li>
+                                            <br>
+                                            <li><span class="item">Batch*</span><span class="price">...$25</span><br></li>
+                                            <br>
+                                        
+                                            <li><span class="item">Crack</span><span class="price">...$5/pack</span><br></li>
+                                            <br>
+                                            <li><span class="item">Mini Cookies</span><span class="price">...$5/pack</span><br></li>
+                                            <br>
+                                            <li><span class="item">Brownies</span><span class="price">...2 for $5</span><br></li>
+                                            <br>
+                                            <li><span class="price">or ... full batch (16) for $25</span></li></li>
+                                            </div>
+                                        
+                                        </div>
 
-            <h3>Pizzelles</h3>
-            <h4>Italian waffle cookies</h4>
+                                   </div>
+                     <section>
+                        <button onclick="readMore(this)" id = "archive"><h2>Archive</h2></button>
+                                <div class="hide">
+                                   <div id="menu-grid" >
+                                        <div id="cookies" class="info type">
+                                            <h2>Cookies</h2>
+                                            <em>Type</em>
+                                            <h3>Triple Chip*</h3>
+                                            <h4>Brown butter potato chip cookies with big and mini chips (Full batch: 18)</h4>
 
-            <h3>Mini Cookies</h3>
-            <h4>Bite sized chocolate chip cookies</h4>
-            
-            <em>Pricing</em>
-            <h6>Items marked * are priced the same</h6>
-            <li><span class="item">Pizzelles</span><span class="price">...10 for $5</span><br></li>
-            <li><span class="item">Bag of Mini Cookies</span><span class="price">...$5</span><br></li>
+                                            <h3>Mini Egg*</h3>
+                                            <h4>Loaded with Cadbury mini eggs and mini chips (Full batch: 20)</h4>
 
+                                            <h3>Monsters*</h3>
+                                            <h4>Peanut butter, m&ms, chocolate chips, and pb chips (Full batch: 16)</h4>
 
-            <li><span class="item">Single*</span><span class="price">...$2</span><br></li>
-            <li><span class="item">Five*</span><span class="price">...$8</span><br></li>
-            <li><span class="item">Batch*</span><span class="price">...$25</span><br></li>
-        
-        </div>
-        <div id="breakfast" class="info type">
-            <h2>Breakfast</h2>
-            <em>Item</em>
-            <h3>Muffins</h3>
-            <h4>Pumpkin Chocolate Chip, Chocolate Chip, or Bluberry</h4>
+                                            <h3>Cinnamon Roll*</h3>
+                                            <h4>Brown sugar, cinnamon pinwheel cookies drizzled in cream cheese icing(Full batch: 16)</h4>
 
-            <h3>Jumbo Bagels</h3>
-            <h4>Plain or Chocolate Chip</h4>
+                                            <h3>Espresso chip*</h3>
+                                            <h4>Coffee flavored cookies with dark chocolate chips(Full batch: 16)</h4>
 
-            <h3>Pop Tarts</h3>
-            <h4>Brown Sugar or Strawberry</h4>
+                                            <h3>Pizzelles</h3>
+                                            <h4>Italian waffle cookies</h4>
 
-            <h3>Pumpkin Bread</h3>
-            <h4>Plain or Chocolate Chip</h4>
-            
-            <em>Pricing</em>
-            <h6>Items marked * are priced the same</h6>
-            <li><span class="item">Muffins</span><span class="price">...2 for $5
-                                                                        
-            </span><br>
-            
-            <li><span class="item">Bagel</span><span class="price">...$4</span><br></li>
-
-
-            <li><span class="item">Poptarts</span><span class="price">... 5 for $10</span><br></li>
-            <li><span class="item">Pumpkin Bread</span><span class="price">...each loaf $15</span><br></li>
-        
-        </div>
-        <div id="sweets" class="info type">
-            <h2>Sweets & Treats</h2>
-
-            <em>Item</em>
-            <h3>Crack</h3>
-            <h4>Caramel chocolate coated cracker candy</h4>
-
-            <h3>Chewy Sea Salt Caramels</h3>
-            <h4>Plain or chocolate coated</h4>
-            <h3>Brownies</h3>
-
-            <h3>S'mores Bars*</h3>
-
-            <h3>Brown Butter Rice Krispy Treats*</h3>
-
-            <h3>Fudge*</h3>
-            <h4>Plain or add Marshmallows</h4>
-
-            <h3>Whoopie Pies</h3>
-
-            <h4></h4>
-
-            
-            
-            
-
-            <em>Pricing</em>
-            <h6>Items marked * are priced the same</h6>
-            <li><span class="item">Crack</span><span class="price">...$5
-                                                                        
-            </span><br>
-            
-            <li><span class="item">Caramels</span><span class="price">...32 for $10</span><br></li>
+                                            <h3>Mini Cookies</h3>
+                                            <h4>Bite sized chocolate chip cookies</h4>
+                                            
+                                            <em>Pricing</em>
+                                            <h6>Items marked * are priced the same</h6>
+                                            <li><span class="item">Pizzelles</span><span class="price">...10 for $5</span><br></li>
+                                            <li><span class="item">Bag of Mini Cookies</span><span class="price">...$5</span><br></li>
 
 
-            <li><span class="item">Brownies</span><span class="price">... 2 for $5</span><br>
-                <span class="price">or ... 16 for $25</span></li>
-            
-                <li><span class="item">Whoopie Pie</span><span class="price">...$3</span><br></li>
+                                            <li><span class="item">Single*</span><span class="price">...$2</span><br></li>
+                                            <li><span class="item">Five*</span><span class="price">...$8</span><br></li>
+                                            <li><span class="item">Batch*</span><span class="price">...$25</span><br></li>
+                                        
+                                        </div>
+                                        <div id="breakfast" class="info type">
+                                            <h2>Breakfast</h2>
+                                            <em>Item</em>
+                                            <h3>Muffins</h3>
+                                            <h4>Pumpkin Chocolate Chip, Chocolate Chip, or Bluberry</h4>
 
-            <li><span class="item">Single*</span><span class="price">...$1</span><br></li>
-            
-        </div>
+                                            <h3>Jumbo Bagels</h3>
+                                            <h4>Plain or Chocolate Chip</h4>
 
-        <div id="cake" class="info type">
-            <h2>Cakes</h2>
-            <em>Build Your Own</em>
-            <h5>inquire about flavors, fillings, and frostings not listed to see if your order can be accomodated</h5>
-            <h3>Flavors</h3>
-            <h4>Chocolate, Vanilla, Red Velvet</h4>
+                                            <h3>Pop Tarts</h3>
+                                            <h4>Brown Sugar or Strawberry</h4>
 
-            <h3>Frostings</h3>
-            <h4>Chocolate Buttercream, Vanilla Buttercream, Cream Cheese, Chocolate Cream Cheese</h4>
-
-            <h3>Extra Fillings</h3>
-            <h4>Marshmallow, Raspberry, Strawberry</h4>
-
-            <em>Cupcakes</em>
-            <h3>Flavors</h3>
-            <h4>Red Velvet, Chocolate Fudge, Tuxedo, Vanilla, S'mores</h4>
-
-            <em>Pricing</em>
-            
-            <li><span class="item">Standard 6 inch cake</span><span class="price">...$35</span><br></li>
-            <li><span class="item">Standard 10 inch cake</span><span class="price">...$55</span><br></li>
-            <li><span class="item">Add filling</span><span class="price">...+$3</span><br></li>
-            <li><span class="item">Cupcakes</span><span class="price">...2 for $5</span><br></li>
-            <li><span class="item">Custom Flavor/Design</span><span class="price">...price will vary</span><br></li>
+                                            <h3>Pumpkin Bread</h3>
+                                            <h4>Plain or Chocolate Chip</h4>
+                                            
+                                            <em>Pricing</em>
+                                            <h6>Items marked * are priced the same</h6>
+                                            <li><span class="item">Muffins</span><span class="price">...2 for $5
+                                                                                                        
+                                            </span><br>
+                                            
+                                            <li><span class="item">Bagel</span><span class="price">...$4</span><br></li>
 
 
-        </div>
-        
-       </div>
+                                            <li><span class="item">Poptarts</span><span class="price">... 5 for $10</span><br></li>
+                                            <li><span class="item">Pumpkin Bread</span><span class="price">...each loaf $15</span><br></li>
+                                        
+                                        </div>
+                                        <div id="sweets" class="info type">
+                                            <h2>Sweets & Treats</h2>
+
+                                            <em>Item</em>
+                                            <h3>Crack</h3>
+                                            <h4>Caramel chocolate coated cracker candy</h4>
+
+                                            <h3>Chewy Sea Salt Caramels</h3>
+                                            <h4>Plain or chocolate coated</h4>
+                                            <h3>Brownies</h3>
+
+                                            <h3>S'mores Bars*</h3>
+
+                                            <h3>Brown Butter Rice Krispy Treats*</h3>
+
+                                            <h3>Fudge*</h3>
+                                            <h4>Plain or add Marshmallows</h4>
+
+                                            <h3>Whoopie Pies</h3>
+
+                                            <em>Pricing</em>
+                                            <h6>Items marked * are priced the same</h6>
+                                            <li><span class="item">Crack</span><span class="price">...$5
+                                                                                                        
+                                            </span><br>
+                                            
+                                            <li><span class="item">Caramels</span><span class="price">...32 for $10</span><br></li>
+
+
+                                            <li><span class="item">Brownies</span><span class="price">... 2 for $5</span><br>
+                                                <span class="price">or ... 16 for $25</span></li>
+                                            
+                                                <li><span class="item">Whoopie Pie</span><span class="price">...$3</span><br></li>
+
+                                            <li><span class="item">Single*</span><span class="price">...$1</span><br></li>
+                                            
+                                        </div>
+
+                                        <div id="cake" class="info type">
+                                            <h2>Cakes</h2>
+                                            <em>Build Your Own</em>
+                                            <h5>inquire about flavors, fillings, and frostings not listed to see if your order can be accomodated</h5>
+                                            <h3>Flavors</h3>
+                                            <h4>Chocolate, Vanilla, Red Velvet</h4>
+
+                                            <h3>Frostings</h3>
+                                            <h4>Chocolate Buttercream, Vanilla Buttercream, Cream Cheese, Chocolate Cream Cheese</h4>
+
+                                            <h3>Extra Fillings</h3>
+                                            <h4>Marshmallow, Raspberry, Strawberry</h4>
+
+                                            <em>Cupcakes</em>
+                                            <h3>Flavors</h3>
+                                            <h4>Red Velvet, Chocolate Fudge, Tuxedo, Vanilla, S'mores</h4>
+
+                                            <em>Pricing</em>
+                                            
+                                            <li><span class="item">Standard 6 inch cake</span><span class="price">...$35</span><br></li>
+                                            <li><span class="item">Standard 10 inch cake</span><span class="price">...$55</span><br></li>
+                                            <li><span class="item">Add filling</span><span class="price">...+$3</span><br></li>
+                                            <li><span class="item">Cupcakes</span><span class="price">...2 for $5</span><br></li>
+                                            <li><span class="item">Custom Flavor/Design</span><span class="price">...price will vary</span><br></li>
+
+
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                <br>
+                                       <!--user clicks and toggles between showing and hiding text from hide class-->
+                        
+                    </section>
+ 
+
+       
         
     </main>
     <script src="nav.js"></script>
+    <script src = "button.js"></script>
     <footer>
 
     </footer>

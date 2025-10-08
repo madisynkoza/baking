@@ -3,6 +3,18 @@
     grid-template-columns: 1fr 1fr;
 }
 
+#current{
+    margin: auto;
+    width:80%;
+}
+
+
+hr{
+    background-color:#a94926;
+    height:5px;
+    margin:10px;
+}
+
 .type{
     display:flex;
     flex-direction: column;
@@ -11,12 +23,36 @@
     padding: 0 15px;
 }
 
+#archive{
+    margin: 10px;
+    
+}
+
+#archive:hover{
+    cursor: pointer;
+    opacity: 0.5;
+    width:200px;
+}
+
+section{
+    background-color: #fefbea;
+    border-top:#a94926 5px solid;
+}
 
 .item{
     float: left;
 }
 ul{
     list-style-type: none;
+}
+
+button{
+    border-radius: 20px;
+    box-shadow: 10px 5px 5px gray;
+    background-color: #fefbea;
+    border: #a94926 solid 5px;
+    padding: 25px;
+    font-size:20px;
 }
 
  

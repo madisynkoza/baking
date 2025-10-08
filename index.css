@@ -50,5 +50,10 @@ figcaption{
 .info{
     margin: 30px auto;
     width: 80%;
-    padding:10px 25px;
+    padding:20px 25px;
+}
+
+#ri{
+     border: #a94926 solid 5px;
+     padding: 10px;
 }
